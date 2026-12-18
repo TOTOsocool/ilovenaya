@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#f8dce5" />
+<title>ILOVENAYA ♡</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Itim&family=Prompt:wght@300;400;500;600&display=swap');
+  :root { --pink:#f8dce5; --deep:#a9677d; --soft:#c58b9e; --paper:#fffaf8; }
+  * { box-sizing:border-box; }
+  html { min-height:100%; }
+  body {
+    margin:0; min-height:100svh; overflow:hidden;
+    background:var(--pink); color:var(--deep);
+    font-family:'Prompt',sans-serif;
+    -webkit-tap-highlight-color:transparent;
+    overscroll-behavior:none;
+  }
+  .brand { position:fixed; top:max(25px, env(safe-area-inset-top)); left:0; right:0; text-align:center; font-size:14px; letter-spacing:2px; font-weight:500; }
+  main { min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:90px 22px max(50px, env(safe-area-inset-bottom)); text-align:center; }
+  h1 { font-size:clamp(25px,5vw,38px); line-height:1.5; font-weight:500; margin:0 0 8px; }
+  .subtitle { font-size:clamp(15px,3vw,18px); font-weight:300; margin:0 0 42px; }
+  .hint { margin-top:24px; font-size:13px; color:#b47b8e; opacity:.9; }
+  .envelope-wrap {
+    width:min(310px,78vw); height:205px; position:relative;
+    cursor:pointer; perspective:900px; outline:none;
+    touch-action:manipulation; user-select:none; -webkit-user-select:none;
+  }
+  .envelope-wrap:focus-visible { outline:3px solid #d995aa; outline-offset:8px; border-radius:10px; }
+  .envelope { position:absolute; inset:0; background:#fff8f7; border-radius:8px; box-shadow:0 16px 35px #b77f9026; overflow:visible; transition:transform .5s ease, opacity .5s ease; }
+  .envelope:before { content:""; position:absolute; inset:0; background:#fceef1; clip-path:polygon(0 0,50% 57%,100% 0); z-index:3; }
+  .envelope:after { content:""; position:absolute; inset:0; background:#f5d5df; clip-path:polygon(0 100%,0 0,50% 58%,100% 0,100% 100%); z-index:4; }
+  .flap { position:absolute; inset:0; background:#f9e5ea; clip-path:polygon(0 0,100% 0,50% 62%); transform-origin:top; transition:transform .8s cubic-bezier(.2,.75,.25,1); z-index:5; }
+  .seal { position:absolute; z-index:6; top:47%; left:50%; transform:translate(-50%,-50%); width:35px; height:35px; border-radius:50%; display:grid; place-items:center; color:white; background:#d995aa; box-shadow:0 3px 8px #a9677d35; transition:opacity .3s, transform .3s; font-size:17px; }
+  .letter { position:absolute; z-index:2; width:88%; height:88%; left:6%; bottom:5%; border-radius:5px; background:var(--paper); box-shadow:0 5px 18px #a9677d18; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:18px 12px; opacity:0; transform:translateY(20px); transition:transform .9s .25s, opacity .6s .3s; }
+  .letter .small { font-size:12px; color:#c28a9d; margin-bottom:16px; }
+  .letter h2 { font-family:'Itim','Prompt',sans-serif; font-size:clamp(21px,5vw,27px); font-weight:400; margin:0 0 12px; }
+  .letter p { font-family:'Itim','Prompt',sans-serif; font-size:clamp(19px,4.5vw,24px); margin:0; line-height:1.65; }
+  .signature { font-size:13px; color:#c28a9d; margin-top:20px; }
+  .opened .flap { transform:rotateX(180deg); z-index:1; }
+  .opened .seal { opacity:0; transform:translate(-50%,-50%) scale(.4); }
+  .opened .letter { opacity:1; transform:translateY(-78px); z-index:7; }
+  .opened .envelope { transform:translateY(68px); }
+  .opened .hint { opacity:0; }
+  .replay { border:1px solid #d9a2b3; color:var(--deep); background:#ffffff70; border-radius:30px; padding:12px 24px; margin-top:28px; font:inherit; font-size:14px; cursor:pointer; opacity:0; pointer-events:none; transition:opacity .4s .7s; touch-action:manipulation; min-height:44px; }
+  .opened .replay { opacity:1; pointer-events:auto; }
+  .float { position:fixed; bottom:-30px; color:#fff8fb; opacity:0; pointer-events:none; animation:rise linear forwards; text-shadow:0 2px 8px #d995aa45; }
+  @keyframes rise { 0%{transform:translateY(0) rotate(0deg);opacity:0} 12%{opacity:.8} 85%{opacity:.65} 100%{transform:translateY(-110vh) rotate(25deg);opacity:0} }
+  .sparkle { position:fixed; color:#fff; pointer-events:none; animation:twinkle 2.8s ease-in-out infinite; opacity:.7; }
+  @keyframes twinkle { 0%,100%{transform:scale(.65);opacity:.25} 50%{transform:scale(1.15);opacity:.9} }
+  @media (max-width:380px) {
+    main { padding-left:16px; padding-right:16px; }
+    .subtitle { margin-bottom:34px; }
+    .envelope-wrap { height:190px; }
+    .opened .letter { transform:translateY(-68px); }
+    .opened .envelope { transform:translateY(58px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="brand">ILOVENAYA <span aria-hidden="true">♡</span></div>
+  <main id="scene">
+    <h1>สำหรับคุณ ณัฐชญา วรรณขาว</h1>
+    <p class="subtitle">โตโต้มีอะไรจะบอก</p>
+    <div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="เปิดจดหมาย" aria-expanded="false">
+      <div class="envelope">
+        <div class="letter">
+          <div class="small">♡ จดหมายจากโตโต้ ♡</div>
+          <h2>อยากบอกณญาว่าาาา</h2>
+          <p>โตโต้คิดถึงและรักกว่า ิ ิ</p>
+          <div class="signature">จากโตโต้ ♡</div>
+        </div>
+        <div class="flap"></div>
+        <div class="seal">♡</div>
+      </div>
+    </div>
+    <div class="hint">แตะซองจดหมายเพื่อเปิด ♡</div>
+    <button class="replay" id="replay" type="button">เปิดดูอีกครั้ง ♡</button>
+  </main>
+<script>
+  const scene = document.getElementById('scene');
+  const envelope = document.getElementById('envelope');
+  const replay = document.getElementById('replay');
+
+  function openLetter() {
+    if (!scene.classList.contains('opened')) {
+      scene.classList.add('opened');
+      envelope.setAttribute('aria-expanded', 'true');
+      burst();
+    }
+  }
+
+  function resetLetter() {
+    scene.classList.remove('opened');
+    envelope.setAttribute('aria-expanded', 'false');
+  }
+
+  // The click event works for mouse, touchscreen taps, and keyboard activation.
+  envelope.addEventListener('click', openLetter);
+  envelope.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      openLetter();
+    }
+  });
+  replay.addEventListener('click', resetLetter);
+
+  function burst() {
+    for (let i = 0; i < 13; i++) {
+      setTimeout(() => {
+        const el = document.createElement('span');
+        el.className = 'float';
+        el.textContent = Math.random() > .45 ? '♡' : '✧';
+        el.style.left = (8 + Math.random() * 84) + 'vw';
+        el.style.fontSize = (12 + Math.random() * 17) + 'px';
+        el.style.animationDuration = (4 + Math.random() * 3) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 7500);
+      }, i * 90);
+    }
+  }
+
+  for (let i = 0; i < 9; i++) {
+    const s = document.createElement('span');
+    s.className = 'sparkle';
+    s.textContent = '✧';
+    s.style.left = (5 + Math.random() * 90) + 'vw';
+    s.style.top = (8 + Math.random() * 80) + 'vh';
+    s.style.animationDelay = (Math.random() * 3) + 's';
+    s.style.fontSize = (10 + Math.random() * 10) + 'px';
+    document.body.appendChild(s);
+  }
+
+  setInterval(() => {
+    if (!scene.classList.contains('opened') && Math.random() > .35) {
+      const el = document.createElement('span');
+      el.className = 'float';
+      el.textContent = '♡';
+      el.style.left = (8 + Math.random() * 84) + 'vw';
+      el.style.fontSize = '13px';
+      el.style.animationDuration = '7s';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 7100);
+    }
+  }, 1300);
+</script>
+</body>
+</html>
